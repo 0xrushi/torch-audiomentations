@@ -1,3 +1,4 @@
+import warnings
 from pathlib import Path
 from typing import Text, Union
 
@@ -6,6 +7,17 @@ import torchaudio
 from torch import Tensor
 
 import math
+
+# TODO: Remove this when it is the default
+try:
+    torchaudio.USE_SOUNDFILE_LEGACY_INTERFACE = False
+    torchaudio.set_audio_backend("soundfile")
+except AttributeError:
+    warnings.warn(
+        "torchaudio.set_audio_backend is deprecated or removed. "
+        "Please ensure your torchaudio installation is configured correctly."
+    )
+
 
 AudioFile = Union[Path, Text, dict]
 """
